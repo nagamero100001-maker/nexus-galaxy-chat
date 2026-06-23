@@ -1,4 +1,4 @@
-import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import {
   MessageSquare,
   Radio,
@@ -7,16 +7,15 @@ import {
   Gamepad2,
   Gift,
   Crown,
-  LogOut,
+  Settings,
   Search,
   type LucideIcon,
 } from "lucide-react";
 import { type ReactNode, useState } from "react";
 
 import { cn } from "@/lib/utils";
-import { initialNP } from "@/lib/nexus-data";
-import { useProfile } from "@/hooks/useProfile";
-import { supabase } from "@/integrations/supabase/client";
+import { currentUser, initialNP } from "@/lib/nexus-data";
+import { NexusAvatar } from "./Avatar";
 import { ActiveCallBar } from "./ActiveCallBar";
 
 type NavItem = { to: string; label: string; icon: LucideIcon; badge?: string };
@@ -36,15 +35,8 @@ const secondary: NavItem[] = [
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [callOpen, setCallOpen] = useState(true);
-  const profile = useProfile();
-  const navigate = useNavigate();
 
   const isActive = (to: string) => pathname === to || pathname.startsWith(to + "/");
-
-  async function handleSignOut() {
-    await supabase.auth.signOut();
-    navigate({ to: "/auth", replace: true });
-  }
 
   return (
     <div className="flex h-screen w-full overflow-hidden text-foreground">
@@ -85,9 +77,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-muted-foreground">Balance</span>
                   <span className="text-[10px] font-mono text-primary">NP</span>
                 </div>
-                <div className="font-display text-3xl font-extrabold text-shimmer">
-                  {(profile?.np_balance ?? initialNP).toLocaleString()}
-                </div>
+                <div className="font-display text-3xl font-extrabold text-shimmer">{initialNP.toLocaleString()}</div>
                 <Link
                   to="/rewards"
                   className="mt-3 block text-center w-full py-2 rounded-xl bg-white/5 border border-white/10 text-[11px] font-semibold uppercase tracking-wider hover:bg-white/10 transition-colors"
@@ -101,27 +91,16 @@ export function AppShell({ children }: { children: ReactNode }) {
 
         {/* User */}
         <div className="p-4 border-t border-border flex items-center gap-3">
-          <div
-            className="size-10 rounded-full grid place-items-center font-display font-bold text-sm shrink-0"
-            style={{ background: "var(--gradient-prime)", color: "white" }}
-          >
-            {(profile?.display_name ?? profile?.username ?? "?").charAt(0).toUpperCase()}
-          </div>
+          <NexusAvatar user={currentUser} />
           <div className="flex-1 min-w-0">
             <div className="text-sm font-semibold truncate flex items-center gap-1.5">
-              {profile?.display_name ?? "Loading…"}
-              {profile?.is_prime && <Crown className="size-3 text-primary" />}
+              {currentUser.displayName}
+              {currentUser.isPrime && <Crown className="size-3 text-primary" />}
             </div>
-            <div className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest truncate">
-              @{profile?.username ?? "…"}
-            </div>
+            <div className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest">@{currentUser.username}</div>
           </div>
-          <button
-            onClick={handleSignOut}
-            title="Sign out"
-            className="p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
-          >
-            <LogOut className="size-4" />
+          <button className="p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors">
+            <Settings className="size-4" />
           </button>
         </div>
       </aside>

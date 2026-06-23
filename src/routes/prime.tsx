@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/nexus/AppShell";
 import { PageHeader } from "@/components/nexus/PageHeader";
 
-export const Route = createFileRoute("/_authenticated/prime")({
+export const Route = createFileRoute("/prime")({
   head: () => ({ meta: [{ title: "Nexus Prime — Nexus" }] }),
   component: PrimePage,
 });

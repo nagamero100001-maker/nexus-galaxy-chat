@@ -6,7 +6,7 @@ import { AppShell } from "@/components/nexus/AppShell";
 import { PageHeader } from "@/components/nexus/PageHeader";
 import { games } from "@/lib/nexus-data";
 
-export const Route = createFileRoute("/_authenticated/games")({
+export const Route = createFileRoute("/games")({
   head: () => ({ meta: [{ title: "Games — Nexus" }] }),
   component: GamesPage,
 });

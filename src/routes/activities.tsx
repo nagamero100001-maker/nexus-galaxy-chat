@@ -8,7 +8,7 @@ import { PageHeader } from "@/components/nexus/PageHeader";
 import { NexusAvatar } from "@/components/nexus/Avatar";
 import { activities, users, currentUser } from "@/lib/nexus-data";
 
-export const Route = createFileRoute("/_authenticated/activities")({
+export const Route = createFileRoute("/activities")({
   head: () => ({ meta: [{ title: "Activities — Nexus" }] }),
   component: ActivitiesPage,
 });

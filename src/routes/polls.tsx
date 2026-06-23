@@ -8,7 +8,7 @@ import { PageHeader } from "@/components/nexus/PageHeader";
 import { polls as seedPolls, currentUser, type Poll } from "@/lib/nexus-data";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/_authenticated/polls")({
+export const Route = createFileRoute("/polls")({
   head: () => ({ meta: [{ title: "Daily Polls — Nexus" }] }),
   component: PollsPage,
 });

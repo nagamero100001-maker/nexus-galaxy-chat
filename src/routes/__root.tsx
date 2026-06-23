@@ -78,15 +78,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Nexus — Premium Social Communication" },
       { name: "description", content: "Nexus is a premium social space for DMs, voice rooms, daily activities, and rewards. Talk, play, and earn NP." },
-      { property: "og:title", content: "Nexus — Premium Social Communication" },
-      { property: "og:description", content: "Nexus is a premium social space for DMs, voice rooms, daily activities, and rewards. Talk, play, and earn NP." },
+      { property: "og:title", content: "Nexus" },
+      { property: "og:description", content: "Premium social communication. DMs, voice rooms, activities, polls, games, and rewards." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "theme-color", content: "#1a0f2e" },
-      { name: "twitter:title", content: "Nexus — Premium Social Communication" },
-      { name: "twitter:description", content: "Nexus is a premium social space for DMs, voice rooms, daily activities, and rewards. Talk, play, and earn NP." },
-      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/129acca2-02b9-4243-9c3a-2e5ac73d3485" },
-      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/129acca2-02b9-4243-9c3a-2e5ac73d3485" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -120,20 +116,6 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  const router = useRouter();
-
-  useEffect(() => {
-    let unsub: (() => void) | undefined;
-    import("@/integrations/supabase/client").then(({ supabase }) => {
-      const { data } = supabase.auth.onAuthStateChange((event) => {
-        if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
-        router.invalidate();
-        if (event !== "SIGNED_OUT") queryClient.invalidateQueries();
-      });
-      unsub = () => data.subscription.unsubscribe();
-    });
-    return () => unsub?.();
-  }, [router, queryClient]);
 
   return (
     <QueryClientProvider client={queryClient}>

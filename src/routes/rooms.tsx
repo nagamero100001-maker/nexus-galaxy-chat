@@ -9,7 +9,7 @@ import { NexusAvatar } from "@/components/nexus/Avatar";
 import { rooms as seedRooms, users, currentUser, type Room } from "@/lib/nexus-data";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/_authenticated/rooms")({
+export const Route = createFileRoute("/rooms")({
   head: () => ({ meta: [{ title: "Rooms — Nexus" }] }),
   component: RoomsPage,
 });
