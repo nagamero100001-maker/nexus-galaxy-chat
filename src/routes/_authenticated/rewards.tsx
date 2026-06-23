@@ -8,7 +8,7 @@ import { PageHeader } from "@/components/nexus/PageHeader";
 import { rewards, initialNP, type Reward } from "@/lib/nexus-data";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/rewards")({
+export const Route = createFileRoute("/_authenticated/rewards")({
   head: () => ({ meta: [{ title: "Rewards — Nexus" }] }),
   component: RewardsPage,
 });

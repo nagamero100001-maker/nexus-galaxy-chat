@@ -9,7 +9,7 @@ import { NexusAvatar } from "@/components/nexus/Avatar";
 import { dmThreads, users, currentUser, type Message } from "@/lib/nexus-data";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/dms")({
+export const Route = createFileRoute("/_authenticated/dms")({
   head: () => ({ meta: [{ title: "Messages — Nexus" }] }),
   component: DMsPage,
 });
