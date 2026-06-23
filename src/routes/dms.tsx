@@ -1,6 +1,6 @@
-import { createFileRoute, Link, useParams } from "@tanstack/react-router";
-import { useMemo, useRef, useState, useEffect } from "react";
-import { MessageSquare, Phone, Video, Image as ImageIcon, FileUp, Smile, Send, MoreHorizontal, ShieldCheck } from "lucide-react";
+import { createFileRoute } from "@tanstack/react-router";
+import { useRef, useState, useEffect } from "react";
+import { Phone, Video, Image as ImageIcon, FileUp, Smile, Send, MoreHorizontal, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 
 import { AppShell } from "@/components/nexus/AppShell";
