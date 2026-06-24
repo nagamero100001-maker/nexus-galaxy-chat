@@ -14,6 +14,175 @@ export type Database = {
   }
   public: {
     Tables: {
+      dm_messages: {
+        Row: {
+          attachments: Json
+          body: string | null
+          created_at: string
+          id: string
+          sender_id: string
+          thread_id: string
+        }
+        Insert: {
+          attachments?: Json
+          body?: string | null
+          created_at?: string
+          id?: string
+          sender_id: string
+          thread_id: string
+        }
+        Update: {
+          attachments?: Json
+          body?: string | null
+          created_at?: string
+          id?: string
+          sender_id?: string
+          thread_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "dm_messages_thread_id_fkey"
+            columns: ["thread_id"]
+            isOneToOne: false
+            referencedRelation: "dm_threads"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      dm_threads: {
+        Row: {
+          created_at: string
+          id: string
+          user_a: string
+          user_b: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          user_a: string
+          user_b: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          user_a?: string
+          user_b?: string
+        }
+        Relationships: []
+      }
+      np_ledger: {
+        Row: {
+          created_at: string
+          delta: number
+          id: string
+          reason: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          delta: number
+          id?: string
+          reason: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          delta?: number
+          id?: string
+          reason?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      poll_votes: {
+        Row: {
+          created_at: string
+          option_index: number
+          poll_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          option_index: number
+          poll_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          option_index?: number
+          poll_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "poll_votes_poll_id_fkey"
+            columns: ["poll_id"]
+            isOneToOne: false
+            referencedRelation: "polls"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      polls: {
+        Row: {
+          created_at: string
+          created_by: string
+          id: string
+          is_active: boolean
+          options: Json
+          question: string
+        }
+        Insert: {
+          created_at?: string
+          created_by: string
+          id?: string
+          is_active?: boolean
+          options: Json
+          question: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          id?: string
+          is_active?: boolean
+          options?: Json
+          question?: string
+        }
+        Relationships: []
+      }
+      prime_perks: {
+        Row: {
+          category: string
+          cost_np: number
+          created_at: string
+          description: string | null
+          id: string
+          name: string
+          prime_only: boolean
+          slug: string
+        }
+        Insert: {
+          category: string
+          cost_np: number
+          created_at?: string
+          description?: string | null
+          id?: string
+          name: string
+          prime_only?: boolean
+          slug: string
+        }
+        Update: {
+          category?: string
+          cost_np?: number
+          created_at?: string
+          description?: string | null
+          id?: string
+          name?: string
+          prime_only?: boolean
+          slug?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -56,15 +225,192 @@ export type Database = {
         }
         Relationships: []
       }
+      qotd_answers: {
+        Row: {
+          body: string
+          created_at: string
+          id: string
+          question_id: string
+          responder_id: string
+          votes: number
+        }
+        Insert: {
+          body: string
+          created_at?: string
+          id?: string
+          question_id: string
+          responder_id: string
+          votes?: number
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          id?: string
+          question_id?: string
+          responder_id?: string
+          votes?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "qotd_answers_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "qotd_questions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      qotd_questions: {
+        Row: {
+          ai_score: number | null
+          asker_id: string
+          body: string
+          created_at: string
+          id: string
+          status: string
+          target_id: string | null
+        }
+        Insert: {
+          ai_score?: number | null
+          asker_id: string
+          body: string
+          created_at?: string
+          id?: string
+          status?: string
+          target_id?: string | null
+        }
+        Update: {
+          ai_score?: number | null
+          asker_id?: string
+          body?: string
+          created_at?: string
+          id?: string
+          status?: string
+          target_id?: string | null
+        }
+        Relationships: []
+      }
+      room_participants: {
+        Row: {
+          joined_at: string
+          left_at: string | null
+          room_id: string
+          user_id: string
+        }
+        Insert: {
+          joined_at?: string
+          left_at?: string | null
+          room_id: string
+          user_id: string
+        }
+        Update: {
+          joined_at?: string
+          left_at?: string | null
+          room_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "room_participants_room_id_fkey"
+            columns: ["room_id"]
+            isOneToOne: false
+            referencedRelation: "rooms"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      rooms: {
+        Row: {
+          ended_at: string | null
+          host_id: string
+          id: string
+          is_live: boolean
+          started_at: string
+          title: string
+          topic: string | null
+        }
+        Insert: {
+          ended_at?: string | null
+          host_id: string
+          id?: string
+          is_live?: boolean
+          started_at?: string
+          title: string
+          topic?: string | null
+        }
+        Update: {
+          ended_at?: string | null
+          host_id?: string
+          id?: string
+          is_live?: boolean
+          started_at?: string
+          title?: string
+          topic?: string | null
+        }
+        Relationships: []
+      }
+      user_perks: {
+        Row: {
+          acquired_at: string
+          perk_id: string
+          user_id: string
+        }
+        Insert: {
+          acquired_at?: string
+          perk_id: string
+          user_id: string
+        }
+        Update: {
+          acquired_at?: string
+          perk_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_perks_perk_id_fkey"
+            columns: ["perk_id"]
+            isOneToOne: false
+            referencedRelation: "prime_perks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -191,6 +537,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "user"],
+    },
   },
 } as const

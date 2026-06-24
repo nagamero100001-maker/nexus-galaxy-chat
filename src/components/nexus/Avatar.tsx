@@ -1,57 +1,53 @@
-import type { User } from "@/lib/nexus-data";
 import { cn } from "@/lib/utils";
 
-const statusColor: Record<User["status"], string> = {
-  online: "bg-emerald-400",
-  idle: "bg-amber-400",
-  dnd: "bg-rose-500",
-  offline: "bg-zinc-500",
+export type AvatarUser = {
+  id?: string;
+  display_name?: string | null;
+  username?: string | null;
+  avatar_url?: string | null;
+  is_prime?: boolean | null;
+  custom_color?: string | null;
 };
+
+const SIZES = {
+  sm: "size-7 text-[10px]",
+  md: "size-10 text-sm",
+  lg: "size-12 text-base",
+  xl: "size-16 text-xl",
+};
+
+function colorFor(seed: string) {
+  let h = 0;
+  for (let i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
+  const hue = h % 360;
+  return `hsl(${hue} 80% 60%)`;
+}
 
 export function NexusAvatar({
   user,
   size = "md",
-  showStatus = true,
 }: {
-  user: User;
-  size?: "sm" | "md" | "lg" | "xl";
+  user: AvatarUser | null | undefined;
+  size?: keyof typeof SIZES;
   showStatus?: boolean;
 }) {
-  const sizes = {
-    sm: "size-7 text-[10px]",
-    md: "size-10 text-sm",
-    lg: "size-12 text-base",
-    xl: "size-16 text-xl",
-  };
-  const dot = {
-    sm: "size-2",
-    md: "size-2.5",
-    lg: "size-3",
-    xl: "size-4",
-  };
-
+  const name = user?.display_name || user?.username || "?";
+  const color = user?.custom_color || colorFor(user?.id || name);
+  const initial = name[0]?.toUpperCase() ?? "?";
   return (
     <div className="relative shrink-0">
-      <div
-        className={cn(
-          "rounded-full font-semibold grid place-items-center text-white ring-1 ring-white/10",
-          sizes[size],
-        )}
-        style={{
-          background: `linear-gradient(135deg, ${user.color}, ${user.color}80)`,
-          boxShadow: user.isPrime ? `0 0 16px -2px ${user.color}80` : undefined,
-        }}
-      >
-        {user.displayName[0]}
-      </div>
-      {showStatus && (
-        <span
-          className={cn(
-            "absolute -bottom-0.5 -right-0.5 rounded-full ring-2 ring-background",
-            dot[size],
-            statusColor[user.status],
-          )}
-        />
+      {user?.avatar_url ? (
+        <img src={user.avatar_url} alt={name} className={cn("rounded-full object-cover ring-1 ring-white/10", SIZES[size])} />
+      ) : (
+        <div
+          className={cn("rounded-full font-semibold grid place-items-center text-white ring-1 ring-white/10", SIZES[size])}
+          style={{
+            background: `linear-gradient(135deg, ${color}, ${color}80)`,
+            boxShadow: user?.is_prime ? `0 0 16px -2px ${color}80` : undefined,
+          }}
+        >
+          {initial}
+        </div>
       )}
     </div>
   );
