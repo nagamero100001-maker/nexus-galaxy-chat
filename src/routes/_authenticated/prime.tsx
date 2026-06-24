@@ -1,22 +1,22 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Crown, Check, Sparkles, Palette, Volume2, Zap, Award } from "lucide-react";
+import { Crown, Sparkles, Palette, Volume2, Zap, Award } from "lucide-react";
 import { toast } from "sonner";
 
 import { AppShell } from "@/components/nexus/AppShell";
 import { PageHeader } from "@/components/nexus/PageHeader";
 
-export const Route = createFileRoute("/prime")({
+export const Route = createFileRoute("/_authenticated/prime")({
   head: () => ({ meta: [{ title: "Nexus Prime — Nexus" }] }),
   component: PrimePage,
 });
 
 const perks = [
-  { icon: Palette, title: "Custom profile & themes", desc: "Pick from 6 hand-crafted themes, custom accent colors, animated banner." },
+  { icon: Palette, title: "Custom profile & themes", desc: "Pick from hand-crafted themes, accent colors, animated banners." },
   { icon: Sparkles, title: "Custom message text color", desc: "Make your messages unmistakably you." },
-  { icon: Award, title: "Profile badge & glow", desc: "Glowing identifier on your avatar across the app." },
+  { icon: Award, title: "Profile badge & glow", desc: "Glowing identifier across the app." },
   { icon: Volume2, title: "Chat sound effects", desc: "Trigger sound bites in voice rooms and DMs." },
-  { icon: Zap, title: "High-speed file downloads", desc: "Priority CDN routing for shared files." },
-  { icon: Crown, title: "2× Nexus Points", desc: "Earn twice the NP on every action, every day." },
+  { icon: Zap, title: "Priority downloads", desc: "Faster CDN routing for shared files." },
+  { icon: Crown, title: "2× Nexus Points", desc: "Earn twice the NP on every action." },
 ];
 
 function PrimePage() {
@@ -28,7 +28,6 @@ function PrimePage() {
         <div className="relative rounded-[2rem] overflow-hidden p-10 border border-primary/30 mb-8" style={{ background: "var(--gradient-glass)" }}>
           <div className="absolute -top-32 -right-20 size-96 rounded-full bg-primary/30 blur-3xl" />
           <div className="absolute -bottom-32 -left-20 size-96 rounded-full bg-fuchsia-500/20 blur-3xl" />
-
           <div className="relative max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/10 text-xs font-mono uppercase tracking-widest mb-5">
               <Crown className="size-3.5 text-primary" /> Founder offer
@@ -37,25 +36,20 @@ function PrimePage() {
               Make Nexus <span className="text-shimmer">unmistakably yours.</span>
             </h1>
             <p className="text-lg text-muted-foreground mt-4 leading-relaxed">
-              Custom themes, glowing badges, soundboards, and double the points. Everything you need to stand out — minus the noise.
+              Custom themes, glowing badges, soundboards, and double the points.
             </p>
-
             <div className="flex items-baseline gap-3 mt-6">
               <span className="font-display font-extrabold text-5xl">$9.99</span>
               <span className="text-muted-foreground">/ month</span>
               <span className="ml-3 text-xs font-mono uppercase tracking-widest text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded-full border border-emerald-500/20">Or 12,000 NP/mo</span>
             </div>
-
             <div className="flex gap-3 mt-7">
               <button
-                onClick={() => toast.success("Welcome to Nexus Prime", { description: "Premium perks unlocked." })}
+                onClick={() => toast("Prime checkout coming soon", { description: "Subscription billing is being wired up." })}
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold text-white shadow-[var(--shadow-premium)] hover:-translate-y-0.5 transition-all"
                 style={{ background: "var(--gradient-prime)" }}
               >
                 <Crown className="size-4" /> Subscribe
-              </button>
-              <button className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/5 hover:bg-white/10 text-sm font-semibold border border-white/10">
-                Gift Prime
               </button>
             </div>
           </div>
@@ -74,10 +68,6 @@ function PrimePage() {
               </div>
             );
           })}
-        </div>
-
-        <div className="mt-8 text-center text-[10px] font-mono uppercase tracking-widest text-muted-foreground">
-          Renews monthly · cancel anytime · prices in USD
         </div>
       </div>
     </AppShell>

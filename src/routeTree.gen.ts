@@ -9,86 +9,77 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as RoomsRouteImport } from './routes/rooms'
-import { Route as RewardsRouteImport } from './routes/rewards'
-import { Route as PrimeRouteImport } from './routes/prime'
-import { Route as PollsRouteImport } from './routes/polls'
-import { Route as GamesRouteImport } from './routes/games'
-import { Route as DmsRouteImport } from './routes/dms'
-import { Route as ActivitiesRouteImport } from './routes/activities'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRoomsRouteImport } from './routes/_authenticated/rooms'
+import { Route as AuthenticatedRewardsRouteImport } from './routes/_authenticated/rewards'
+import { Route as AuthenticatedPrimeRouteImport } from './routes/_authenticated/prime'
+import { Route as AuthenticatedPollsRouteImport } from './routes/_authenticated/polls'
+import { Route as AuthenticatedDmsRouteImport } from './routes/_authenticated/dms'
+import { Route as AuthenticatedActivitiesRouteImport } from './routes/_authenticated/activities'
 
-const RoomsRoute = RoomsRouteImport.update({
-  id: '/rooms',
-  path: '/rooms',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RewardsRoute = RewardsRouteImport.update({
-  id: '/rewards',
-  path: '/rewards',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PrimeRoute = PrimeRouteImport.update({
-  id: '/prime',
-  path: '/prime',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PollsRoute = PollsRouteImport.update({
-  id: '/polls',
-  path: '/polls',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const GamesRoute = GamesRouteImport.update({
-  id: '/games',
-  path: '/games',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DmsRoute = DmsRouteImport.update({
-  id: '/dms',
-  path: '/dms',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ActivitiesRoute = ActivitiesRouteImport.update({
-  id: '/activities',
-  path: '/activities',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRoomsRoute = AuthenticatedRoomsRouteImport.update({
+  id: '/_authenticated/rooms',
+  path: '/rooms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRewardsRoute = AuthenticatedRewardsRouteImport.update({
+  id: '/_authenticated/rewards',
+  path: '/rewards',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedPrimeRoute = AuthenticatedPrimeRouteImport.update({
+  id: '/_authenticated/prime',
+  path: '/prime',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedPollsRoute = AuthenticatedPollsRouteImport.update({
+  id: '/_authenticated/polls',
+  path: '/polls',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedDmsRoute = AuthenticatedDmsRouteImport.update({
+  id: '/_authenticated/dms',
+  path: '/dms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedActivitiesRoute = AuthenticatedActivitiesRouteImport.update({
+  id: '/_authenticated/activities',
+  path: '/activities',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/activities': typeof ActivitiesRoute
-  '/dms': typeof DmsRoute
-  '/games': typeof GamesRoute
-  '/polls': typeof PollsRoute
-  '/prime': typeof PrimeRoute
-  '/rewards': typeof RewardsRoute
-  '/rooms': typeof RoomsRoute
+  '/activities': typeof AuthenticatedActivitiesRoute
+  '/dms': typeof AuthenticatedDmsRoute
+  '/polls': typeof AuthenticatedPollsRoute
+  '/prime': typeof AuthenticatedPrimeRoute
+  '/rewards': typeof AuthenticatedRewardsRoute
+  '/rooms': typeof AuthenticatedRoomsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/activities': typeof ActivitiesRoute
-  '/dms': typeof DmsRoute
-  '/games': typeof GamesRoute
-  '/polls': typeof PollsRoute
-  '/prime': typeof PrimeRoute
-  '/rewards': typeof RewardsRoute
-  '/rooms': typeof RoomsRoute
+  '/activities': typeof AuthenticatedActivitiesRoute
+  '/dms': typeof AuthenticatedDmsRoute
+  '/polls': typeof AuthenticatedPollsRoute
+  '/prime': typeof AuthenticatedPrimeRoute
+  '/rewards': typeof AuthenticatedRewardsRoute
+  '/rooms': typeof AuthenticatedRoomsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/activities': typeof ActivitiesRoute
-  '/dms': typeof DmsRoute
-  '/games': typeof GamesRoute
-  '/polls': typeof PollsRoute
-  '/prime': typeof PrimeRoute
-  '/rewards': typeof RewardsRoute
-  '/rooms': typeof RoomsRoute
+  '/_authenticated/activities': typeof AuthenticatedActivitiesRoute
+  '/_authenticated/dms': typeof AuthenticatedDmsRoute
+  '/_authenticated/polls': typeof AuthenticatedPollsRoute
+  '/_authenticated/prime': typeof AuthenticatedPrimeRoute
+  '/_authenticated/rewards': typeof AuthenticatedRewardsRoute
+  '/_authenticated/rooms': typeof AuthenticatedRoomsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -96,95 +87,35 @@ export interface FileRouteTypes {
     | '/'
     | '/activities'
     | '/dms'
-    | '/games'
     | '/polls'
     | '/prime'
     | '/rewards'
     | '/rooms'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/activities'
-    | '/dms'
-    | '/games'
-    | '/polls'
-    | '/prime'
-    | '/rewards'
-    | '/rooms'
+  to: '/' | '/activities' | '/dms' | '/polls' | '/prime' | '/rewards' | '/rooms'
   id:
     | '__root__'
     | '/'
-    | '/activities'
-    | '/dms'
-    | '/games'
-    | '/polls'
-    | '/prime'
-    | '/rewards'
-    | '/rooms'
+    | '/_authenticated/activities'
+    | '/_authenticated/dms'
+    | '/_authenticated/polls'
+    | '/_authenticated/prime'
+    | '/_authenticated/rewards'
+    | '/_authenticated/rooms'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  ActivitiesRoute: typeof ActivitiesRoute
-  DmsRoute: typeof DmsRoute
-  GamesRoute: typeof GamesRoute
-  PollsRoute: typeof PollsRoute
-  PrimeRoute: typeof PrimeRoute
-  RewardsRoute: typeof RewardsRoute
-  RoomsRoute: typeof RoomsRoute
+  AuthenticatedActivitiesRoute: typeof AuthenticatedActivitiesRoute
+  AuthenticatedDmsRoute: typeof AuthenticatedDmsRoute
+  AuthenticatedPollsRoute: typeof AuthenticatedPollsRoute
+  AuthenticatedPrimeRoute: typeof AuthenticatedPrimeRoute
+  AuthenticatedRewardsRoute: typeof AuthenticatedRewardsRoute
+  AuthenticatedRoomsRoute: typeof AuthenticatedRoomsRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/rooms': {
-      id: '/rooms'
-      path: '/rooms'
-      fullPath: '/rooms'
-      preLoaderRoute: typeof RoomsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/rewards': {
-      id: '/rewards'
-      path: '/rewards'
-      fullPath: '/rewards'
-      preLoaderRoute: typeof RewardsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/prime': {
-      id: '/prime'
-      path: '/prime'
-      fullPath: '/prime'
-      preLoaderRoute: typeof PrimeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/polls': {
-      id: '/polls'
-      path: '/polls'
-      fullPath: '/polls'
-      preLoaderRoute: typeof PollsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/games': {
-      id: '/games'
-      path: '/games'
-      fullPath: '/games'
-      preLoaderRoute: typeof GamesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/dms': {
-      id: '/dms'
-      path: '/dms'
-      fullPath: '/dms'
-      preLoaderRoute: typeof DmsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/activities': {
-      id: '/activities'
-      path: '/activities'
-      fullPath: '/activities'
-      preLoaderRoute: typeof ActivitiesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/': {
       id: '/'
       path: '/'
@@ -192,18 +123,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/rooms': {
+      id: '/_authenticated/rooms'
+      path: '/rooms'
+      fullPath: '/rooms'
+      preLoaderRoute: typeof AuthenticatedRoomsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/rewards': {
+      id: '/_authenticated/rewards'
+      path: '/rewards'
+      fullPath: '/rewards'
+      preLoaderRoute: typeof AuthenticatedRewardsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/prime': {
+      id: '/_authenticated/prime'
+      path: '/prime'
+      fullPath: '/prime'
+      preLoaderRoute: typeof AuthenticatedPrimeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/polls': {
+      id: '/_authenticated/polls'
+      path: '/polls'
+      fullPath: '/polls'
+      preLoaderRoute: typeof AuthenticatedPollsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/dms': {
+      id: '/_authenticated/dms'
+      path: '/dms'
+      fullPath: '/dms'
+      preLoaderRoute: typeof AuthenticatedDmsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/activities': {
+      id: '/_authenticated/activities'
+      path: '/activities'
+      fullPath: '/activities'
+      preLoaderRoute: typeof AuthenticatedActivitiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  ActivitiesRoute: ActivitiesRoute,
-  DmsRoute: DmsRoute,
-  GamesRoute: GamesRoute,
-  PollsRoute: PollsRoute,
-  PrimeRoute: PrimeRoute,
-  RewardsRoute: RewardsRoute,
-  RoomsRoute: RoomsRoute,
+  AuthenticatedActivitiesRoute: AuthenticatedActivitiesRoute,
+  AuthenticatedDmsRoute: AuthenticatedDmsRoute,
+  AuthenticatedPollsRoute: AuthenticatedPollsRoute,
+  AuthenticatedPrimeRoute: AuthenticatedPrimeRoute,
+  AuthenticatedRewardsRoute: AuthenticatedRewardsRoute,
+  AuthenticatedRoomsRoute: AuthenticatedRoomsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
