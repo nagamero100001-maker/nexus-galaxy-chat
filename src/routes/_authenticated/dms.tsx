@@ -154,7 +154,7 @@ function Conversation({ thread }: { thread: Thread }) {
   const send = useMutation({
     mutationFn: async ({ body, attachments }: { body: string; attachments: unknown[] }) => {
       if (!user) return;
-      const { error } = await supabase.from("dm_messages").insert({ thread_id: thread.id, sender_id: user.id, body, attachments });
+      const { error } = await supabase.from("dm_messages").insert({ thread_id: thread.id, sender_id: user.id, body, attachments: attachments as never });
       if (error) throw error;
     },
     onSuccess: () => {

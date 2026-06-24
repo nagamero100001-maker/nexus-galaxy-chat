@@ -83,12 +83,19 @@ function RoomCard({ room }: { room: any }) {
   const { data: participants } = useQuery({
     queryKey: ["room_participants", room.id],
     queryFn: async () => {
-      const { data } = await supabase
+      const { data: rows } = await supabase
         .from("room_participants")
-        .select("user_id, profile:profiles!room_participants_user_id_fkey(id,username,display_name,avatar_url,is_prime,custom_color)")
+        .select("user_id")
         .eq("room_id", room.id)
         .is("left_at", null);
-      return data ?? [];
+      const ids = (rows ?? []).map((r) => r.user_id);
+      if (!ids.length) return [] as Array<{ user_id: string; profile: any }>;
+      const { data: ps } = await supabase
+        .from("profiles")
+        .select("id,username,display_name,avatar_url,is_prime,custom_color")
+        .in("id", ids);
+      const map = new Map((ps ?? []).map((p) => [p.id, p]));
+      return (rows ?? []).map((r) => ({ user_id: r.user_id, profile: map.get(r.user_id) }));
     },
     refetchInterval: 10000,
   });
