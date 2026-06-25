@@ -118,6 +118,7 @@ function DMsPage() {
 function Conversation({ thread }: { thread: Thread }) {
   const { user } = useAuthUser();
   const { data: profile } = useProfile();
+  const { startCall } = useVoiceCall();
   const [draft, setDraft] = useState("");
   const [uploading, setUploading] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
