@@ -9,6 +9,7 @@ import { PageHeader } from "@/components/nexus/PageHeader";
 import { NexusAvatar } from "@/components/nexus/Avatar";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuthUser, useProfile } from "@/hooks/use-current-user";
+import { useVoiceCall } from "@/lib/voice-call";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/dms")({
@@ -117,6 +118,7 @@ function DMsPage() {
 function Conversation({ thread }: { thread: Thread }) {
   const { user } = useAuthUser();
   const { data: profile } = useProfile();
+  const { startCall } = useVoiceCall();
   const [draft, setDraft] = useState("");
   const [uploading, setUploading] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -193,8 +195,9 @@ function Conversation({ thread }: { thread: Thread }) {
         subtitle={<span className="font-mono">@{thread.peer.username}</span>}
         actions={
           <button
-            onClick={() => toast("Voice call lobby", { description: "Voice presence will join when both users are online (beta)." })}
-            className="size-10 rounded-xl grid place-items-center bg-white/5 hover:bg-white/10 transition-colors"
+            onClick={() => startCall(thread.peer, thread.id)}
+            className="size-10 rounded-xl grid place-items-center bg-primary/10 text-primary hover:bg-primary/20 transition-colors"
+            title="Voice call"
           >
             <Phone className="size-4" />
           </button>
