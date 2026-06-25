@@ -195,8 +195,9 @@ function Conversation({ thread }: { thread: Thread }) {
         subtitle={<span className="font-mono">@{thread.peer.username}</span>}
         actions={
           <button
-            onClick={() => toast("Voice call lobby", { description: "Voice presence will join when both users are online (beta)." })}
-            className="size-10 rounded-xl grid place-items-center bg-white/5 hover:bg-white/10 transition-colors"
+            onClick={() => startCall(thread.peer, thread.id)}
+            className="size-10 rounded-xl grid place-items-center bg-primary/10 text-primary hover:bg-primary/20 transition-colors"
+            title="Voice call"
           >
             <Phone className="size-4" />
           </button>
