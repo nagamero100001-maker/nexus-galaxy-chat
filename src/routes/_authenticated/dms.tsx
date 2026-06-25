@@ -9,6 +9,7 @@ import { PageHeader } from "@/components/nexus/PageHeader";
 import { NexusAvatar } from "@/components/nexus/Avatar";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuthUser, useProfile } from "@/hooks/use-current-user";
+import { useVoiceCall } from "@/lib/voice-call";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/dms")({
