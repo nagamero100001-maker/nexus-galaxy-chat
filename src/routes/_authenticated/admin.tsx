@@ -158,7 +158,14 @@ function UsersAdmin() {
   const qc = useQueryClient();
   const { data: profiles } = useQuery({
     queryKey: ["admin_profiles"],
-    queryFn: async () => (await supabase.from("profiles").select("*").order("created_at", { ascending: false }).limit(100)).data ?? [],
+    queryFn: async () => {
+      const { data: profs } = await supabase.from("profiles").select("*").order("created_at", { ascending: false }).limit(100);
+      if (!profs) return [];
+      const ids = profs.map((p) => p.id);
+      const { data: wallets } = await supabase.from("user_wallets").select("user_id,np_balance").in("user_id", ids);
+      const map = new Map((wallets ?? []).map((w) => [w.user_id, w.np_balance]));
+      return profs.map((p) => ({ ...p, np_balance: map.get(p.id) ?? 0 }));
+    },
   });
 
   async function award(p: any) {

@@ -1,0 +1,1 @@
+DROP POLICY IF EXISTS "nexus media authenticated read" ON storage.objects;

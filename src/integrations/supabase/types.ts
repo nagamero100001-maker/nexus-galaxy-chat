@@ -193,7 +193,6 @@ export type Database = {
           display_name: string
           id: string
           is_prime: boolean
-          np_balance: number
           updated_at: string
           username: string
         }
@@ -206,7 +205,6 @@ export type Database = {
           display_name: string
           id: string
           is_prime?: boolean
-          np_balance?: number
           updated_at?: string
           username: string
         }
@@ -219,7 +217,6 @@ export type Database = {
           display_name?: string
           id?: string
           is_prime?: boolean
-          np_balance?: number
           updated_at?: string
           username?: string
         }
@@ -396,6 +393,24 @@ export type Database = {
         }
         Relationships: []
       }
+      user_wallets: {
+        Row: {
+          np_balance: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          np_balance?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          np_balance?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -407,6 +422,13 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      poll_vote_counts: {
+        Args: { p_poll_id: string }
+        Returns: {
+          option_index: number
+          votes: number
+        }[]
       }
     }
     Enums: {

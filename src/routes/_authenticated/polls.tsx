@@ -45,15 +45,23 @@ function PollCard({ poll }: { poll: any }) {
   const { user } = useAuthUser();
   const qc = useQueryClient();
 
-  const { data: votes } = useQuery({
-    queryKey: ["poll_votes", poll.id],
+  const { data: myVoteRow } = useQuery({
+    queryKey: ["poll_my_vote", poll.id, user?.id],
+    enabled: !!user,
     queryFn: async () => {
-      const { data } = await supabase.from("poll_votes").select("user_id, option_index").eq("poll_id", poll.id);
-      return data ?? [];
+      const { data } = await supabase.from("poll_votes").select("option_index").eq("poll_id", poll.id).eq("user_id", user!.id).maybeSingle();
+      return data ?? null;
     },
   });
-  const myVote = votes?.find((v) => v.user_id === user?.id)?.option_index;
-  const counts: number[] = (poll.options as string[]).map((_, i) => votes?.filter((v) => v.option_index === i).length ?? 0);
+  const { data: countsRaw } = useQuery({
+    queryKey: ["poll_counts", poll.id],
+    queryFn: async () => {
+      const { data } = await supabase.rpc("poll_vote_counts", { p_poll_id: poll.id });
+      return (data ?? []) as { option_index: number; votes: number }[];
+    },
+  });
+  const myVote = myVoteRow?.option_index;
+  const counts: number[] = (poll.options as string[]).map((_, i) => Number(countsRaw?.find((c) => c.option_index === i)?.votes ?? 0));
   const total = counts.reduce((a, b) => a + b, 0) || 1;
 
   const cast = useMutation({
@@ -62,7 +70,10 @@ function PollCard({ poll }: { poll: any }) {
       const { error } = await supabase.from("poll_votes").insert({ poll_id: poll.id, user_id: user.id, option_index: idx });
       if (error) throw error;
     },
-    onSuccess: () => qc.invalidateQueries({ queryKey: ["poll_votes", poll.id] }),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["poll_my_vote", poll.id] });
+      qc.invalidateQueries({ queryKey: ["poll_counts", poll.id] });
+    },
     onError: (e) => toast.error(e instanceof Error ? e.message : "Vote failed"),
   });
 
@@ -100,7 +111,7 @@ function PollCard({ poll }: { poll: any }) {
           );
         })}
       </div>
-      <div className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest">{votes?.length ?? 0} votes</div>
+      <div className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest">{total === 1 && counts.every((c) => c === 0) ? 0 : total} votes</div>
     </div>
   );
 }
