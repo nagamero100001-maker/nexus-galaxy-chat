@@ -111,7 +111,7 @@ function PollCard({ poll }: { poll: any }) {
           );
         })}
       </div>
-      <div className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest">{votes?.length ?? 0} votes</div>
+      <div className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest">{total === 1 && counts.every((c) => c === 0) ? 0 : total} votes</div>
     </div>
   );
 }
