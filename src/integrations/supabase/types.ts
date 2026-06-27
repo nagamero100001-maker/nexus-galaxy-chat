@@ -193,7 +193,6 @@ export type Database = {
           display_name: string
           id: string
           is_prime: boolean
-          np_balance: number
           updated_at: string
           username: string
         }
@@ -206,7 +205,6 @@ export type Database = {
           display_name: string
           id: string
           is_prime?: boolean
-          np_balance?: number
           updated_at?: string
           username: string
         }
@@ -219,7 +217,6 @@ export type Database = {
           display_name?: string
           id?: string
           is_prime?: boolean
-          np_balance?: number
           updated_at?: string
           username?: string
         }
@@ -396,35 +393,27 @@ export type Database = {
         }
         Relationships: []
       }
-    }
-    Views: {
-      profiles_public: {
+      user_wallets: {
         Row: {
-          avatar_url: string | null
-          created_at: string | null
-          custom_color: string | null
-          display_name: string | null
-          id: string | null
-          username: string | null
+          np_balance: number
+          updated_at: string
+          user_id: string
         }
         Insert: {
-          avatar_url?: string | null
-          created_at?: string | null
-          custom_color?: string | null
-          display_name?: string | null
-          id?: string | null
-          username?: string | null
+          np_balance?: number
+          updated_at?: string
+          user_id: string
         }
         Update: {
-          avatar_url?: string | null
-          created_at?: string | null
-          custom_color?: string | null
-          display_name?: string | null
-          id?: string | null
-          username?: string | null
+          np_balance?: number
+          updated_at?: string
+          user_id?: string
         }
         Relationships: []
       }
+    }
+    Views: {
+      [_ in never]: never
     }
     Functions: {
       has_role: {
