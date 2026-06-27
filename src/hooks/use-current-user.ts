@@ -50,7 +50,13 @@ export function useProfile() {
         .eq("id", user.id)
         .maybeSingle();
       if (error) throw error;
-      return data as Profile | null;
+      if (!data) return null;
+      const { data: wallet } = await supabase
+        .from("user_wallets")
+        .select("np_balance")
+        .eq("user_id", user.id)
+        .maybeSingle();
+      return { ...(data as Omit<Profile, "np_balance">), np_balance: wallet?.np_balance ?? 0 };
     },
   });
 }
