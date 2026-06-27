@@ -423,6 +423,13 @@ export type Database = {
         }
         Returns: boolean
       }
+      poll_vote_counts: {
+        Args: { p_poll_id: string }
+        Returns: {
+          option_index: number
+          votes: number
+        }[]
+      }
     }
     Enums: {
       app_role: "admin" | "user"
